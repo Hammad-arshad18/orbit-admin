@@ -12,7 +12,7 @@
   <img src="https://img.shields.io/badge/Vite-8-646cff?style=flat-square&logo=vite&logoColor=white" alt="Vite 8" />
   <img src="https://img.shields.io/badge/Chart.js-4-ff6384?style=flat-square&logo=chartdotjs&logoColor=white" alt="Chart.js 4" />
   <img src="https://img.shields.io/badge/dark_mode-yes-1e1b4b?style=flat-square" alt="Dark mode" />
-  <img src="https://img.shields.io/badge/license-commercial-555?style=flat-square" alt="Commercial license" />
+  <a href="../LICENSE"><img src="https://img.shields.io/badge/license-MIT-16a34a?style=flat-square" alt="MIT license" /></a>
 </p>
 
 <p align="center">
@@ -233,7 +233,7 @@ Open http://localhost:5173.
 | `npm run build:hash` | Production build with `/#/page` URLs |
 | `npm run preview` | Serve the production build locally |
 | `npm run lint` / `lint:fix` | Check (and fix) the code with ESLint |
-| `npm run release` | Build the buyer zip (see [Releases](#releases)) |
+| `npm run release` | Build the download zip (see [Releases](#releases)) |
 
 ## Tech stack
 
@@ -365,9 +365,9 @@ To serve from a sub-folder such as `/admin/`, set `VITE_BASE=/admin/` in `.env.l
 │   ├── utils/                   formatting and card helpers
 │   └── views/                   pages, one folder per area
 ├── public/                      favicon and illustrations
-├── documentation/               offline buyer documentation
+├── documentation/               offline documentation
 ├── scripts/                     release script and starter-edition files
-├── marketing/                   seller kit (never shipped to buyers)
+├── marketing/                   store listing kit (not in the zip)
 └── .github/                     this README and its images
 ```
 </details>
@@ -378,19 +378,29 @@ To serve from a sub-folder such as `/admin/`, set `VITE_BASE=/admin/` in `.env.l
 npm run release
 ```
 
-Builds `release/orbit-admin-<version>.zip` for buyers:
+Builds `release/orbit-admin-<version>.zip`:
 
 | In the zip | What it is |
 | --- | --- |
 | `orbit-admin/` | The full template with every demo page |
 | `orbit-admin-starter/` | Shell, theme and components with only the essential pages |
 | `documentation/` | Offline documentation |
-| `LICENSE.md`, `CHANGELOG.md`, `THIRD-PARTY-NOTICES.md` | License, release notes, open-source credits |
+| `LICENSE`, `CHANGELOG.md`, `THIRD-PARTY-NOTICES.md` | License, release notes, open-source credits |
 
 The script lints and builds both projects first and stops if either fails. Listing copy, store images and per-store checklists are in [`marketing/`](../marketing/README.md).
 
 ## License
 
-Commercial. See [`LICENSE.md`](../LICENSE.md). Orbit's code, illustrations and design are original. It's built on MIT-licensed Vue, PrimeVue and Chart.js and the OFL-licensed Mona Sans font; see [`THIRD-PARTY-NOTICES.md`](../THIRD-PARTY-NOTICES.md). Demo people, companies and figures are made up.
+Orbit is free and open source under the [MIT License](../LICENSE), © 2026 [Hammad Arshad](https://github.com/Hammad-arshad18). You can use it in personal and commercial projects, change it, and share or sell what you build with it.
+
+**Credit is the one condition.** Any copy of Orbit's code, whole or in large part, must keep the copyright line and the license text. The simplest way is to keep the `LICENSE` file in your project.
+
+A visible credit is welcome but not required, for example in your footer or about page:
+
+```html
+Built with <a href="https://github.com/Hammad-arshad18/orbit-admin">Orbit</a> by Hammad Arshad
+```
+
+Orbit's code, illustrations and design are original. It's built on MIT-licensed Vue, PrimeVue and Chart.js and the OFL-licensed Mona Sans font, which keep their own licenses; see [`THIRD-PARTY-NOTICES.md`](../THIRD-PARTY-NOTICES.md). Demo people, companies and figures are made up.
 
 <p align="right"><a href="#top">Back to top ↑</a></p>
