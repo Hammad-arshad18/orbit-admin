@@ -22,6 +22,6 @@ npm run dev              # opens on http://localhost:5173
 
 ## Files
 
-- `LICENSE.md`: what your license lets you do
+- `LICENSE`: the MIT license. Keep it, with its copyright line, in your copy
 - `CHANGELOG.md`: what changed in each version
 - `THIRD-PARTY-NOTICES.md`: the open-source packages Orbit is built on
