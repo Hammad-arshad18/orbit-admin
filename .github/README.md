@@ -16,6 +16,7 @@
 </p>
 
 <p align="center">
+  <a href="https://hammad-arshad18.github.io/orbit-admin/"><b>Live demo</b></a> ·
   <a href="#quick-start"><b>Quick start</b></a> ·
   <a href="#screens">Screens</a> ·
   <a href="#theming">Theming</a> ·
@@ -30,6 +31,8 @@
 ---
 
 **Orbit** is an admin dashboard template for Vue 3, built on PrimeVue 4. It comes with dashboards, apps, a full e-commerce flow, user management and auth pages, ready to connect to your API. You can restyle the whole app from a settings panel without editing code, and 26 extra components cover the screens admin apps keep needing.
+
+**[Try the live demo →](https://hammad-arshad18.github.io/orbit-admin/)**
 
 <p align="center">
   <img src="assets/theme-tour.gif" alt="Changing the primary color to emerald, sky and rose, switching to dark mode, the Nora preset and the horizontal menu. Each change spreads from the clicked control." width="100%" />
