@@ -3,7 +3,7 @@
 //   orbit-admin/          the full template with every demo page
 //   orbit-admin-starter/  the app shell, auth pages and components, no demo pages
 //   documentation/        offline documentation (open index.html)
-//   README.md, LICENSE.md, CHANGELOG.md, THIRD-PARTY-NOTICES.md
+//   README.md, LICENSE, CHANGELOG.md, THIRD-PARTY-NOTICES.md
 //
 // Both projects are linted and built before zipping, so a broken release never ships.
 // Usage: npm run release            (add -- --skip-checks to skip lint and build)
@@ -90,7 +90,7 @@ if (existsSync(lockFile)) {
 
 // Documentation and top-level files
 cpSync(join(root, 'documentation'), join(out, 'documentation'), { recursive: true, filter: (src) => !SKIP_ANY.has(basename(src)) });
-for (const file of ['LICENSE.md', 'CHANGELOG.md', 'THIRD-PARTY-NOTICES.md']) cpSync(join(root, file), join(out, file));
+for (const file of ['LICENSE', 'CHANGELOG.md', 'THIRD-PARTY-NOTICES.md']) cpSync(join(root, file), join(out, file));
 cpSync(join(templates, 'START-HERE.md'), join(out, 'README.md'));
 
 // Lint and build both versions against this project's installed packages

@@ -455,6 +455,11 @@ const jump = (id) => {
 
             <section id="license" class="card doc-section">
                 <h2>License</h2>
+                <p>
+                    Orbit is open source under the <strong>MIT License</strong>, © 2026 Hammad Arshad. Use it in personal and commercial projects and change it freely. Keep the
+                    <code>LICENSE</code> file, with its copyright line, in any copy of Orbit's code; that is how Orbit is credited. A visible "Built with Orbit" link is welcome but not
+                    required.
+                </p>
                 <Message severity="warn" icon="pi pi-exclamation-triangle">Stay on PrimeVue 4.5.x unless you have a PrimeUI license key.</Message>
                 <p>
                     Orbit uses <strong>PrimeVue 4.5</strong>, <strong>@primeuix/themes 2</strong> and <strong>PrimeIcons 7</strong>, all MIT-licensed. PrimeVue 5 moved to the PrimeUI License and
