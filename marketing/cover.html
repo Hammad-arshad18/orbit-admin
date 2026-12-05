@@ -3,6 +3,7 @@
   Store cover image. Open at the size you need and screenshot the page, or run
   the screenshot script described in marketing/README.md. Wide sizes (16:9, 2:1)
   put the text beside the screenshots; taller sizes (3:2, 4:3) stack them.
+  Add ?dark to the address for the dark version.
 -->
 <html lang="en">
 <head>
@@ -45,6 +46,20 @@ h1 { font-size: 4.6em; line-height: 0.95; font-weight: 800; font-stretch: 118%; 
 .shot.light { width: 112%; left: 2%; top: 12%; }
 .shot.dark { width: 62%; left: 38%; top: 54%; box-shadow: 0 2.5em 5em -1.5em rgb(20 8 50 / 0.6), 0 0 0 1px rgb(255 255 255 / 0.08); }
 
+/* Dark version (cover.html?dark) */
+body.dark {
+    color: #f3efff;
+    background:
+        radial-gradient(60% 70% at 0% 0%, #3b1d7a 0%, transparent 70%),
+        radial-gradient(50% 60% at 100% 100%, #2a1660 0%, transparent 70%),
+        #0d0a1c;
+}
+body.dark .sub { color: #c4bbe6; }
+body.dark .facts { color: #e4ddff; }
+body.dark .facts b { color: #b69cff; }
+body.dark .shot.dark { box-shadow: 0 2.5em 5em -1.5em rgb(0 0 0 / 0.7), 0 0 0 1px rgb(255 255 255 / 0.12); }
+body.dark .shot.light { box-shadow: 0 2.5em 5em -2em rgb(0 0 0 / 0.6), 0 0 0 1px rgb(255 255 255 / 0.1); }
+
 /* Taller canvases: text on top, screenshots below */
 @media (max-aspect-ratio: 16/10) {
     body { grid-template-columns: 1fr; grid-template-rows: auto 1fr; padding: 6vw 0 0 6vw; align-items: start; gap: 3vw; font-size: 1.45vw; }
@@ -73,5 +88,13 @@ h1 { font-size: 4.6em; line-height: 0.95; font-weight: 800; font-stretch: 118%; 
         <div class="shot light"><img src="screenshots/01-dashboard-ecommerce.png" alt="" /></div>
         <div class="shot dark"><img src="screenshots/02-analytics-dark.png" alt="" /></div>
     </div>
+    <script>
+        // Dark version: the dark screen leads and the light one sits in front
+        if (location.search.includes('dark')) {
+            document.body.classList.add('dark');
+            const [big, small] = document.querySelectorAll('.shot img');
+            [big.src, small.src] = ['screenshots/05-order-history-dark.png', 'screenshots/07-banking-horizontal.png'];
+        }
+    </script>
 </body>
 </html>
