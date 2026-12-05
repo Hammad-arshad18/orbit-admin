@@ -1,0 +1,1 @@
+import{E as e}from"./vue-6atPmHqC.js";var t=Symbol();function n(){var n=e(t);if(!n)throw Error(`No PrimeVue Toast provided!`);return n}export{n,t};

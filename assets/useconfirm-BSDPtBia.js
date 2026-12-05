@@ -1,0 +1,1 @@
+import{E as e}from"./vue-6atPmHqC.js";import{st as t}from"./basecomponent-WWhiyXT9.js";var n=t(),r=Symbol();function i(){var t=e(r);if(!t)throw Error(`No PrimeVue Confirmation provided!`);return t}export{i as n,n as r,r as t};

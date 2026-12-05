@@ -1,0 +1,1 @@
+import{J as e,tt as t,u as n}from"./basecomponent-WWhiyXT9.js";function r(){t({variableName:n(`scrollbar.width`).name})}function i(){e({variableName:n(`scrollbar.width`).name})}export{i as n,r as t};

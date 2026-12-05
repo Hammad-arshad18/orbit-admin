@@ -1,0 +1,22 @@
+import{V as e,r as t}from"./basecomponent-WWhiyXT9.js";import{t as n}from"./inputtext-BcvZ-lD2.js";import{t as r}from"./baseinput-DSpBdmYf.js";import{C as i,D as a,F as o,J as s,N as c,P as l,j as u,p as d,y as f}from"./vue-6atPmHqC.js";var p=t.extend({name:`inputotp`,style:`
+    .p-inputotp {
+        display: flex;
+        align-items: center;
+        gap: dt('inputotp.gap');
+    }
+
+    .p-inputotp-input {
+        text-align: center;
+        width: dt('inputotp.input.width');
+    }
+
+    .p-inputotp-input.p-inputtext-sm {
+        text-align: center;
+        width: dt('inputotp.input.sm.width');
+    }
+
+    .p-inputotp-input.p-inputtext-lg {
+        text-align: center;
+        width: dt('inputotp.input.lg.width');
+    }
+`,classes:{root:`p-inputotp p-component`,pcInputText:`p-inputotp-input`}}),m={name:`InputOtp`,extends:{name:`BaseInputOtp`,extends:r,props:{readonly:{type:Boolean,default:!1},tabindex:{type:Number,default:null},length:{type:Number,default:4},mask:{type:Boolean,default:!1},integerOnly:{type:Boolean,default:!1}},style:p,provide:function(){return{$pcInputOtp:this,$parentInstance:this}}},inheritAttrs:!1,emits:[`change`,`focus`,`blur`],data:function(){return{tokens:[]}},watch:{modelValue:{immediate:!0,handler:function(e){this.tokens=e?e.split(``):Array(this.length)}}},methods:{getTemplateAttrs:function(e){return{value:this.tokens[e]}},getTemplateEvents:function(e){var t=this;return{input:function(n){return t.onInput(n,e)},keydown:function(e){return t.onKeyDown(e)},focus:function(e){return t.onFocus(e)},blur:function(e){return t.onBlur(e)},paste:function(e){return t.onPaste(e)}}},onInput:function(t,n){this.tokens[n]=t.target.value,this.updateModel(t),t.inputType===`deleteContentBackward`?this.moveToPrev(t):(t.inputType===`insertText`||t.inputType===`deleteContentForward`||e()&&t instanceof CustomEvent)&&this.moveToNext(t)},updateModel:function(e){var t=this.tokens.join(``);this.writeValue(t,e),this.$emit(`change`,{originalEvent:e,value:t})},moveToPrev:function(e){var t=this.findPrevInput(e.target);t&&(t.focus(),t.select())},moveToNext:function(e){var t=this.findNextInput(e.target);t&&(t.focus(),t.select())},findNextInput:function(e){var t=e.nextElementSibling;if(t)return t.nodeName===`INPUT`?t:this.findNextInput(t)},findPrevInput:function(e){var t=e.previousElementSibling;if(t)return t.nodeName===`INPUT`?t:this.findPrevInput(t)},onFocus:function(e){e.target.select(),this.$emit(`focus`,e)},onBlur:function(e){this.$emit(`blur`,e)},onClick:function(e){setTimeout(function(){return e.target.select()},1)},onKeyDown:function(e){if(!(e.ctrlKey||e.metaKey))switch(e.key){case`ArrowLeft`:this.moveToPrev(e),e.preventDefault();break;case`ArrowUp`:case`ArrowDown`:e.preventDefault();break;case`Backspace`:e.target.value.length===0&&(this.moveToPrev(e),e.preventDefault());break;case`ArrowRight`:this.moveToNext(e),e.preventDefault();break;case`Enter`:case`Tab`:break;default:var t=e.target,n=t.selectionStart!==t.selectionEnd,r=this.tokens.join(``).length>=this.length;(this.integerOnly&&!/^[0-9]$/.test(e.key)||r&&e.key!==`Delete`&&!n)&&e.preventDefault()}},onPaste:function(e){if(!(this.readonly||this.disabled)){var t=e.clipboardData.getData(`text`);if(t.length){var n=t.substring(0,this.length);this.integerOnly&&isNaN(n)||(this.tokens=n.split(``),this.updateModel(e))}e.preventDefault()}}},computed:{inputMode:function(){return this.integerOnly?`numeric`:`text`},inputType:function(){return this.mask?`password`:`text`}},components:{OtpInputText:n}};m.render=function(e,t,n,r,p,m){var h=o(`OtpInputText`);return u(),f(`div`,a({class:e.cx(`root`)},e.ptmi(`root`)),[(u(!0),f(d,null,c(e.length,function(n){return l(e.$slots,`default`,{key:n,events:m.getTemplateEvents(n-1),attrs:m.getTemplateAttrs(n-1),index:n},function(){return[i(h,{value:p.tokens[n-1],type:m.inputType,class:s(e.cx(`pcInputText`)),name:e.$formName?e.$formName+`_`+(n-1):void 0,inputmode:m.inputMode,variant:e.variant,readonly:e.readonly,disabled:e.disabled,size:e.size,invalid:e.invalid,tabindex:e.tabindex,unstyled:e.unstyled,onInput:function(e){return m.onInput(e,n-1)},onFocus:t[0]||=function(e){return m.onFocus(e)},onBlur:t[1]||=function(e){return m.onBlur(e)},onPaste:t[2]||=function(e){return m.onPaste(e)},onKeydown:t[3]||=function(e){return m.onKeyDown(e)},onClick:t[4]||=function(e){return m.onClick(e)},pt:e.ptm(`pcInputText`)},null,8,[`value`,`type`,`class`,`name`,`inputmode`,`variant`,`readonly`,`disabled`,`size`,`invalid`,`tabindex`,`unstyled`,`onInput`,`pt`])]})}),128))],16)};export{m as t};

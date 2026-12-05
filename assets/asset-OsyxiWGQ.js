@@ -1,0 +1,1 @@
+var e=e=>`/orbit-admin/`+String(e).replace(/^\//,``);export{e as t};
