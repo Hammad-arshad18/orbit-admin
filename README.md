@@ -59,3 +59,9 @@ Full documentation, including deployment, theming and updating, is in `documenta
 ## Note on PrimeVue versions
 
 This project uses **PrimeVue 4.5.x on purpose**. PrimeVue 5 changed its license to the PrimeUI License, which needs a license key: a free Community key for small teams, or a paid one otherwise. Upgrading would mean getting a key first.
+
+## License
+
+[MIT](LICENSE), © 2026 Hammad Arshad (https://github.com/Hammad-arshad18). Use it in personal or commercial projects and change it as you like. Keep the `LICENSE` file, with its copyright line, in any copy of Orbit's code: that is how Orbit is credited. A visible "Built with Orbit" link is welcome but not required.
+
+Orbit is built on open-source packages that keep their own licenses; see `THIRD-PARTY-NOTICES.md`.
