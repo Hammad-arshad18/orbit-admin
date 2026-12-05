@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Orbit Admin · Documentation</title>
+<style>
+:root {
+    --bg: #ffffff;
+    --side: #f6f5fb;
+    --text: #1c1a2e;
+    --muted: #5f5b78;
+    --line: #e6e3f1;
+    --accent: #6d28d9;
+    --accent-soft: #f1ebff;
+    --code-bg: #17152a;
+    --code-text: #e9e6ff;
+    --warn: #fff7e6;
+    --warn-line: #f2c36b;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--text);
+    background: var(--bg);
+}
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #100f1c;
+        --side: #16142a;
+        --text: #ece9fb;
+        --muted: #a6a1c4;
+        --line: #2a2742;
+        --accent: #b79cff;
+        --accent-soft: #241d44;
+        --code-bg: #0a0914;
+        --warn: #2a2210;
+        --warn-line: #8a6a22;
+    }
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+.layout { display: grid; grid-template-columns: 17rem minmax(0, 1fr); min-height: 100vh; }
+nav {
+    position: sticky; top: 0; height: 100vh; overflow-y: auto;
+    padding: 2rem 1.5rem; background: var(--side); border-right: 1px solid var(--line);
+}
+.brand { display: flex; align-items: center; gap: 0.6rem; font-weight: 750; font-size: 1.1rem; margin-bottom: 0.25rem; }
+.version { color: var(--muted); font-size: 0.85rem; margin: 0 0 1.75rem; }
+nav ol { list-style: none; margin: 0; padding: 0; counter-reset: s; }
+nav li { counter-increment: s; }
+nav li a {
+    display: flex; gap: 0.6rem; padding: 0.3rem 0.5rem; border-radius: 6px;
+    color: var(--text); text-decoration: none; font-size: 0.93rem;
+}
+nav li a::before { content: counter(s); color: var(--muted); min-width: 1.2rem; font-variant-numeric: tabular-nums; }
+nav li a:hover { background: var(--accent-soft); }
+main { max-width: 52rem; padding: 3rem 3.5rem 6rem; }
+h1 { font-size: 2.2rem; line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 0.75rem; }
+h2 { font-size: 1.5rem; letter-spacing: -0.01em; margin: 3.5rem 0 0.75rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+h3 { font-size: 1.1rem; margin: 2rem 0 0.5rem; }
+p, li { max-width: 46rem; }
+.lead { font-size: 1.15rem; color: var(--muted); }
+code { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 0.88em; background: var(--accent-soft); padding: 0.1em 0.35em; border-radius: 4px; }
+pre { background: var(--code-bg); color: var(--code-text); padding: 1rem 1.25rem; border-radius: 10px; overflow-x: auto; line-height: 1.5; }
+pre code { background: none; padding: 0; color: inherit; font-size: 0.85rem; }
+table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.94rem; }
+th, td { text-align: left; padding: 0.55rem 0.75rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 650; color: var(--muted); }
+.note { background: var(--warn); border-left: 3px solid var(--warn-line); padding: 0.85rem 1.1rem; border-radius: 6px; margin: 1rem 0; }
+kbd { font-family: inherit; font-size: 0.85em; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 0 0.35em; }
+@media (max-width: 860px) {
+    .layout { grid-template-columns: 1fr; }
+    nav { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+    main { padding: 2rem 1.25rem 4rem; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav aria-label="Contents">
+    <div class="brand">
+        <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#7c3aed"/><circle cx="16" cy="16" r="5" fill="#fff"/><ellipse cx="16" cy="16" rx="11" ry="5" fill="none" stroke="#fff" stroke-width="2" opacity=".7" transform="rotate(-30 16 16)"/><circle cx="25.53" cy="10.5" r="2.1" fill="#fff"/></svg>
+        Orbit Admin
+    </div>
+    <p class="version">Documentation · version 1.0.0</p>
+    <ol>
+        <li><a href="#introduction">Introduction</a></li>
+        <li><a href="#getting-started">Getting started</a></li>
+        <li><a href="#full-or-starter">Full or starter</a></li>
+        <li><a href="#structure">Folder structure</a></li>
+        <li><a href="#theming">Theming</a></li>
+        <li><a href="#layout">Menus and layout</a></li>
+        <li><a href="#pages">Adding a page</a></li>
+        <li><a href="#components">Orbit components</a></li>
+        <li><a href="#charts">Charts</a></li>
+        <li><a href="#data">Connecting your data</a></li>
+        <li><a href="#motion">Motion and accessibility</a></li>
+        <li><a href="#deploy">Deployment</a></li>
+        <li><a href="#updating">Updating Orbit</a></li>
+        <li><a href="#browsers">Browser support</a></li>
+        <li><a href="#faq">Troubleshooting</a></li>
+        <li><a href="#credits">License and credits</a></li>
+    </ol>
+</nav>
+
+<main>
+<h1>Orbit Admin</h1>
+<p class="lead">An admin dashboard template for Vue 3 and PrimeVue 4: dashboards, apps, e-commerce flows, user management, auth pages, a full UI kit and 26 extra components, inside one app shell you can restyle from a settings panel.</p>
+
+<h2 id="introduction">Introduction</h2>
+<p>Orbit is a Vue 3 single-page app built with Vite. Every color comes from PrimeVue's design tokens, so the theme settings (the palette button in the topbar) change every page at once: three presets (Aura, Lara, Nora), 17 primary colors, 5 surface colors, light and dark mode, seven menu types and four menu themes.</p>
+<p>All data in the demo is made up and lives in <code>src/data/</code>. Sign-in, payments and uploads only show the interface; connect them to your own backend before using them for real.</p>
+
+<table>
+    <tr><th>Built with</th><th>Version</th></tr>
+    <tr><td>Vue and Vue Router</td><td>3.5 and 5.6</td></tr>
+    <tr><td>PrimeVue, PrimeUIX themes, PrimeIcons</td><td>4.5.5, 2.0.3, 7.0.0 (all MIT)</td></tr>
+    <tr><td>Chart.js</td><td>4.6</td></tr>
+    <tr><td>Vite</td><td>8</td></tr>
+    <tr><td>Language</td><td>JavaScript with <code>&lt;script setup&gt;</code> single-file components</td></tr>
+</table>
+
+<h2 id="getting-started">Getting started</h2>
+<p>You need <a href="https://nodejs.org">Node.js</a> 20.19 or newer (22 LTS recommended). Open a terminal in one of the two project folders and run:</p>
+<pre><code>npm install
+npm run dev        # starts the app on http://localhost:5173</code></pre>
+<table>
+    <tr><th>Command</th><th>What it does</th></tr>
+    <tr><td><code>npm run dev</code></td><td>Development server with instant reload</td></tr>
+    <tr><td><code>npm run build</code></td><td>Production build in <code>dist/</code></td></tr>
+    <tr><td><code>npm run build:hash</code></td><td>Production build with <code>/#/page</code> URLs (see <a href="#deploy">Deployment</a>)</td></tr>
+    <tr><td><code>npm run preview</code></td><td>Serves the production build locally to check it</td></tr>
+    <tr><td><code>npm run lint</code></td><td>Checks the code with ESLint; <code>npm run lint:fix</code> fixes what it can</td></tr>
+</table>
+<p>In VS Code, install the extensions the project recommends (Vue - Official, ESLint, EditorConfig) when prompted.</p>
+
+<h2 id="full-or-starter">Full or starter</h2>
+<p>Your download holds two projects that share the same shell, theme and components.</p>
+<table>
+    <tr><th></th><th><code>orbit-admin/</code> (full)</th><th><code>orbit-admin-starter/</code></th></tr>
+    <tr><td>App shell, all menu types, theme settings, ⌘K palette</td><td>Yes</td><td>Yes</td></tr>
+    <tr><td>26 Orbit components</td><td>Yes, with a gallery page</td><td>Yes</td></tr>
+    <tr><td>Auth pages, not-found, account settings, help, contact</td><td>Yes</td><td>Yes</td></tr>
+    <tr><td>Dashboards, apps, e-commerce, UI kit, other demo pages</td><td>Yes</td><td>No</td></tr>
+</table>
+<p>Start your own project from the starter. When you want a demo page, copy it from the full project's <code>src/views/</code> along with any file it imports from <code>src/data/</code>, then add it to the router and menu.</p>
+
+<h2 id="structure">Folder structure</h2>
+<pre><code>src/
+├── main.js                  PrimeVue setup, theme, global components
+├── router/index.js          shell routes and full-screen routes
+├── theme/
+│   ├── preset.js            Aura / Lara / Nora with the chosen colors
+│   └── chartMotion.js       chart entrance animations
+├── layout/
+│   ├── AppLayout.vue        the shell: menu, topbar, content, footer
+│   ├── AppSidebar.vue       vertical menu (static, overlay, reveal, drawer)
+│   ├── AppRail.vue          slim and slim+ menu
+│   ├── AppHorizontalMenu.vue
+│   ├── AppTopbar.vue
+│   ├── AppConfigurator.vue  theme settings panel
+│   ├── AppCommandPalette.vue  ⌘K search
+│   ├── AppLogo.vue          logo (replace with yours)
+│   ├── menu.js              the menu
+│   └── composables/layout.js  settings and the actions that change them
+├── components/orbit/        the 26 Orbit components
+├── composables/             theme colors for charts, motion helpers
+├── directives/countUp.js    v-count-up for figures
+├── assets/styles.css        layout, utilities and CSS variables
+├── data/                    demo data, one file per area
+├── utils/                   formatting and card helpers
+└── views/                   pages, one folder per area
+public/                      favicon and images, copied as they are</code></pre>
+
+<h2 id="theming">Theming</h2>
+<h3>Default settings</h3>
+<p>Every look-and-feel setting lives in <code>layoutConfig</code> in <code>src/layout/composables/layout.js</code>. Change the starting values to set the defaults for your app:</p>
+<pre><code>export const layoutConfig = reactive({
+    preset: 'aura',          // 'aura' | 'lara' | 'nora'
+    primary: 'violet',       // see primaryNames in src/theme/preset.js
+    surface: 'slate',        // 'slate' | 'gray' | 'zinc' | 'neutral' | 'stone'
+    darkMode: false,
+    menuMode: 'static',      // see Menus and layout
+    menuTheme: 'scheme',     // 'scheme' | 'dark' | 'primary' | 'transparent'
+    backdrop: 'subtle',      // 'subtle' | 'aurora' | 'plain'
+    density: 'comfortable',  // 'comfortable' | 'compact'
+    ...load()                // what this browser saved last time
+});</code></pre>
+<div class="note">Each browser saves its own choices in <code>localStorage</code> under <code>orbit.layout</code>, and saved choices win over the defaults. If a changed default doesn't show up, clear that entry (browser dev tools › Application › Local storage) or open a private window.</div>
+
+<h3>Changing settings from code</h3>
+<pre><code>import { useLayout } from '@/layout/composables/layout';
+
+const { setPrimary, setSurface, setPreset, setMenuMode, setMenuTheme, toggleDarkMode } = useLayout();
+setPrimary('emerald');
+setPreset('nora');
+setMenuMode('horizontal');
+toggleDarkMode();</code></pre>
+<p>Pass the click event as a second argument (<code>setPrimary('teal', $event)</code>) and the new colors spread out from the clicked control.</p>
+
+<h3>Your brand color</h3>
+<p>The primary colors are the palettes PrimeVue ships, each with shades from 50 to 950. To add your own, put it in <code>customPalettes</code> in <code>src/theme/preset.js</code> and add its name to <code>primaryNames</code>. It then shows in the settings panel and the ⌘K palette, and you can make it the default with <code>primary: 'brand'</code>.</p>
+<pre><code>export const customPalettes = {
+    brand: { 50: '#eef6ff', 100: '#d9eaff', 200: '#bcdaff', 300: '#8ec3ff', 400: '#59a1ff', 500: '#337dfc',
+             600: '#1d5ef1', 700: '#1549de', 800: '#183db4', 900: '#1a378e', 950: '#152356' }
+};
+export const primaryNames = ['brand', 'violet', 'indigo', /* … */];</code></pre>
+
+<h3>Styling your own components</h3>
+<p>Use the theme's CSS variables instead of fixed colors so your components follow the theme and dark mode:</p>
+<table>
+    <tr><th>Variable</th><th>Use for</th></tr>
+    <tr><td><code>--app-card</code></td><td>Cards and panels</td></tr>
+    <tr><td><code>--app-border</code></td><td>Borders and dividers</td></tr>
+    <tr><td><code>--app-text</code>, <code>--app-muted</code></td><td>Main and secondary text</td></tr>
+    <tr><td><code>--app-hover</code></td><td>Hover backgrounds</td></tr>
+    <tr><td><code>--app-primary-soft</code>, <code>--app-primary-text</code></td><td>Tinted backgrounds and primary text that reads well in both modes</td></tr>
+    <tr><td><code>--p-primary-color</code>, <code>--p-primary-contrast-color</code></td><td>PrimeVue's primary color and text on top of it</td></tr>
+    <tr><td><code>--radius</code>, <code>--radius-sm</code></td><td>Corner sizes; they follow the preset</td></tr>
+</table>
+
+<h3>Logo and name</h3>
+<p>Replace the mark in <code>src/layout/AppLogo.vue</code> and <code>public/favicon.svg</code>. The app name appears in <code>index.html</code> (title and meta tags), the page titles in <code>src/router/index.js</code> and the footer in <code>src/layout/AppLayout.vue</code>.</p>
+
+<h2 id="layout">Menus and layout</h2>
+<h3>Menu types</h3>
+<table>
+    <tr><th>Value</th><th>Behaviour</th></tr>
+    <tr><td><code>static</code></td><td>Sidebar always next to the content; the topbar button hides it</td></tr>
+    <tr><td><code>overlay</code></td><td>Hidden until opened, then slides in over the content</td></tr>
+    <tr><td><code>slim</code></td><td>Narrow icon rail; sections open as flyouts</td></tr>
+    <tr><td><code>slim-plus</code></td><td>Like slim, with a short label under each icon</td></tr>
+    <tr><td><code>reveal</code></td><td>Icons only; expands while hovered and can be pinned open</td></tr>
+    <tr><td><code>drawer</code></td><td>Icons only; the toggle opens a full drawer</td></tr>
+    <tr><td><code>horizontal</code></td><td>Menu runs across the top with dropdowns</td></tr>
+</table>
+<p>Screens 991px wide and narrower always use the slide-in menu.</p>
+
+<h3>The menu</h3>
+<p>Edit <code>src/layout/menu.js</code>. Top-level entries are sections. An item with <code>to</code> links to a route, <code>href</code> opens an external link and <code>items</code> makes a collapsible group, nested as deep as you need. <code>badge</code> shows a small label; <code>activeMatch</code> keeps an item highlighted on every route under that path.</p>
+<pre><code>export default [
+    {
+        label: 'Reports',
+        icon: 'pi pi-chart-bar',
+        items: [
+            { label: 'Sales', icon: 'pi pi-dollar', to: '/reports/sales', badge: 'NEW' },
+            { label: 'Exports', icon: 'pi pi-download', items: [{ label: 'CSV', to: '/reports/csv' }] }
+        ]
+    }
+];</code></pre>
+<p>The ⌘K / Ctrl K command palette lists every menu item automatically. Add your own actions to it in <code>src/layout/AppCommandPalette.vue</code>.</p>
+
+<h2 id="pages">Adding a page</h2>
+<ol>
+    <li>Create <code>src/views/reports/Sales.vue</code> (copy <code>src/views/pages/Empty.vue</code> to start).</li>
+    <li>Register it in <code>src/router/index.js</code>: in <code>shellRoutes</code> to show it inside the app shell, or in <code>blankRoutes</code> for a full-screen page like sign-in.</li>
+    <li>Link it in <code>src/layout/menu.js</code>.</li>
+</ol>
+<pre><code>// src/router/index.js, inside shellRoutes
+{ path: 'reports/sales', component: v('reports/Sales'), meta: { title: 'Sales report' } },</code></pre>
+<p>For the layout, use the global classes: <code>grid</code> for a 12-column grid with <code>md-6</code> and <code>xl-3</code> to <code>xl-8</code> for column spans, and <code>card</code> for panels, or the <code>&lt;OPageHeader&gt;</code> and <code>&lt;OCard&gt;</code> components.</p>
+<pre><code>&lt;template&gt;
+    &lt;OPageHeader title="Sales report" description="Revenue by channel and region." /&gt;
+    &lt;div class="grid"&gt;
+        &lt;OStatCard class="md-6 xl-3" label="Revenue" value="$98,420" :delta="12.4" /&gt;
+        &lt;OCard class="xl-8" title="By channel"&gt;…&lt;/OCard&gt;
+    &lt;/div&gt;
+&lt;/template&gt;</code></pre>
+
+<h2 id="components">Orbit components</h2>
+<p><code>src/components/orbit/</code> holds 26 components built for admin screens. They are registered globally in <code>main.js</code>, so they work in any template without an import; you can also import one at a time with <code>import { OStatCard } from '@/components/orbit'</code>. Each file starts with a comment listing its props and an example. In the full project, <strong>UI Kit › Orbit components</strong> (<code>/uikit/orbit</code>) shows live demos.</p>
+<table>
+    <tr><th>Group</th><th>Components</th></tr>
+    <tr><td>Workflow</td><td><code>OKanban</code> (mouse, touch and keyboard drag-and-drop, work-in-progress limits), <code>ORoadmap</code>, <code>OFileDrop</code>, <code>OStepper</code>, <code>OOrderTracker</code>, <code>OCreditCard</code></td></tr>
+    <tr><td>Data</td><td><code>OFunnel</code>, <code>OGauge</code>, <code>OCohortTable</code>, <code>OCalendarHeatmap</code>, <code>OTreemap</code>, <code>OBarList</code>, <code>OSparkline</code>, <code>OProgressRing</code></td></tr>
+    <tr><td>Layout and display</td><td><code>OStatCard</code>, <code>OCard</code>, <code>OPageHeader</code>, <code>ODeltaBadge</code>, <code>OStatusBadge</code>, <code>OAvatar</code>, <code>OAvatarGroup</code>, <code>OUserCell</code>, <code>OActivityFeed</code>, <code>OEmptyState</code>, <code>OCodeBlock</code>, <code>OKanbanCard</code></td></tr>
+</table>
+<p>Card helpers for payment forms (brand detection, number and expiry formatting, Luhn check) are in <code>src/utils/card.js</code>. They check what's typed; they don't process payments.</p>
+
+<h2 id="charts">Charts</h2>
+<p>Charts use PrimeVue's <code>&lt;Chart&gt;</code> component (Chart.js). A canvas can't read CSS variables, so <code>useThemeColors()</code> gives you the current theme's colors and updates them when the theme changes:</p>
+<pre><code>import { computed } from 'vue';
+import Chart from 'primevue/chart';
+import { useThemeColors, alpha } from '@/composables/useThemeColors';
+
+const colors = useThemeColors();
+const data = computed(() =&gt; ({
+    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'],
+    datasets: [{ data: [12, 19, 14, 22, 27], borderColor: colors.value.primary, backgroundColor: alpha(colors.value.primary, 0.15), fill: true }]
+}));</code></pre>
+
+<h2 id="data">Connecting your data</h2>
+<p>Pages read demo data from files in <code>src/data/</code>. To use your API, replace those imports with your own calls, for example a composable per resource:</p>
+<pre><code>// src/composables/useCustomers.js
+import { ref } from 'vue';
+
+export function useCustomers() {
+    const customers = ref([]);
+    const loading = ref(true);
+    fetch('/api/customers')
+        .then((r) =&gt; r.json())
+        .then((rows) =&gt; (customers.value = rows))
+        .finally(() =&gt; (loading.value = false));
+    return { customers, loading };
+}</code></pre>
+<p>The auth pages don't sign anyone in. Add your sign-in call in <code>src/views/auth/Login.vue</code>, and protect routes with a <code>router.beforeEach</code> guard in <code>src/router/index.js</code>.</p>
+
+<h2 id="motion">Motion and accessibility</h2>
+<ul>
+    <li>The menu highlight glides to the active page, pages come in block by block, figures count up (<code>v-count-up</code>), charts draw in on first view and theme changes spread from the clicked control.</li>
+    <li>With the system's reduced-motion setting on, all of it applies instantly.</li>
+    <li>Everything is reachable by keyboard with visible focus, including kanban drag-and-drop (Space to pick up, arrows to move, Space to drop, Esc to cancel) and the command palette.</li>
+    <li>Orbit's data components (funnel, gauge, treemap, heatmap, roadmap, sparkline and others) carry text alternatives for screen readers. Give your own charts an <code>aria-label</code> that states the main finding.</li>
+</ul>
+
+<h2 id="deploy">Deployment</h2>
+<p><code>npm run build</code> writes a static site to <code>dist/</code>. Upload it to any static host or web server.</p>
+<h3>Send every path to index.html</h3>
+<p>Orbit uses clean URLs like <code>/ecommerce/orders</code>. When someone opens or reloads such a URL, the server must reply with <code>index.html</code>. Most hosts need one line of setup:</p>
+<table>
+    <tr><th>Host</th><th>Setup</th></tr>
+    <tr><td>Netlify</td><td>Add <code>public/_redirects</code> with the line <code>/*  /index.html  200</code></td></tr>
+    <tr><td>Vercel</td><td>Add <code>vercel.json</code>: <code>{ "rewrites": [{ "source": "/(.*)", "destination": "/" }] }</code></td></tr>
+    <tr><td>Nginx</td><td><code>location / { try_files $uri $uri/ /index.html; }</code></td></tr>
+    <tr><td>Apache</td><td><code>FallbackResource /index.html</code> in <code>.htaccess</code></td></tr>
+    <tr><td>Cloudflare Pages</td><td>Works without setup</td></tr>
+</table>
+<p>If you can't change the server (for example GitHub Pages or plain file hosting), build with <code>npm run build:hash</code> instead. URLs become <code>/#/ecommerce/orders</code> and work anywhere.</p>
+<h3>Serving from a sub-folder</h3>
+<p>To serve the app from <code>https://example.com/admin/</code>, create <code>.env.local</code> with <code>VITE_BASE=/admin/</code> before building. See <code>.env.example</code>.</p>
+
+<h2 id="updating">Updating Orbit</h2>
+<p>Each release lists its changes in <code>CHANGELOG.md</code>. Versions follow semantic versioning: a patch or minor version is safe to take; a major version may need changes in your code.</p>
+<ol>
+    <li>Keep your project in Git, so you can see and undo what an update changes.</li>
+    <li>Compare the new release's folder with the one you started from (a diff tool or <code>git diff --no-index old new</code>) to see what changed.</li>
+    <li>Copy across the files you haven't changed yourself, and merge the ones you have. The layout, theme and components live in their own folders to keep this manageable.</li>
+</ol>
+<div class="note">Stay on PrimeVue 4.5.x unless you have a PrimeUI license key. PrimeVue 5 moved from the MIT license to the PrimeUI License, which needs a key and shows a notice without one.</div>
+
+<h2 id="browsers">Browser support</h2>
+<p>Current versions of Chrome, Edge, Firefox and Safari on desktop and mobile; Safari 16.2 or later. Theme reveal animations use View Transitions where the browser supports them; elsewhere the theme changes instantly.</p>
+
+<h2 id="faq">Troubleshooting</h2>
+<h3><code>npm install</code> fails</h3>
+<p>Check <code>node -v</code> shows 20.19 or newer. Delete <code>node_modules</code> and <code>package-lock.json</code> only as a last resort: the lockfile pins the versions Orbit was tested with.</p>
+<h3>A reloaded page shows "404 Not Found" from the server</h3>
+<p>The server isn't sending <code>index.html</code> for app paths. See <a href="#deploy">Deployment</a>, or build with <code>npm run build:hash</code>.</p>
+<h3>Changed defaults don't show</h3>
+<p>Your browser saved earlier choices. Clear <code>orbit.layout</code> from local storage or open a private window.</p>
+<h3>Blank page after deploying to a sub-folder</h3>
+<p>Set <code>VITE_BASE</code> to that folder (with slashes on both sides) and build again.</p>
+
+<h2 id="credits">License and credits</h2>
+<p>Your license is described in <code>LICENSE.md</code> in the download. Orbit's code, illustrations and design are original. It is built on open-source packages with their own licenses (MIT for Vue, PrimeVue, PrimeIcons and Chart.js; SIL Open Font License for the Mona Sans font), listed in <code>THIRD-PARTY-NOTICES.md</code>. All names, companies and figures in the demo are made up.</p>
+</main>
+</div>
+</body>
+</html>
