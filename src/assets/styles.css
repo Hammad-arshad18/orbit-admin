@@ -1,0 +1,2198 @@
+/* ==========================================================================
+   Orbit Admin — app styles. Colors come from PrimeVue's design tokens so the
+   whole UI follows the theme configurator (primary, surface, dark mode).
+   ========================================================================== */
+
+:root {
+    --sidebar-w: 16.5rem;
+    --rail-w: 4.75rem;
+    --rail-plus-w: 6.75rem;
+    --topbar-h: 4rem;
+    --inset: 0.75rem;
+
+    /* Motion: one easing family, three speeds */
+    --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+    --dur-state: 160ms;
+    --dur-move: 320ms;
+    --dur-reveal: 520ms;
+    --sheet-radius: 1.25rem;
+    --radius: 14px;
+    --radius-sm: 10px;
+
+    --font-ui: 'Mona Sans Variable', 'Mona Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    /* Titles and key figures use the wide cut of the same family */
+    --display-stretch: 118%;
+
+    --app-bg: var(--p-surface-50);
+    --app-card: var(--p-surface-0);
+    --app-border: var(--p-surface-200);
+    --app-text: var(--p-surface-900);
+    --app-muted: var(--p-surface-500);
+    --app-hover: var(--p-surface-100);
+    --app-primary-soft: color-mix(in srgb, var(--p-primary-500) 12%, transparent);
+    --app-primary-text: var(--p-primary-600);
+    --app-shadow: none;
+    --chart-neutral: color-mix(in srgb, var(--p-surface-400) 32%, transparent);
+
+    /* Aurora: soft light in the chosen color behind everything. The second
+       glow is the primary turned ~55° round the color wheel, so every one of
+       the 17 colors gets its own two-tone sky. */
+    --aurora-base: color-mix(in srgb, var(--p-primary-100) 45%, var(--p-surface-50));
+    --aurora-1: color-mix(in srgb, var(--p-primary-400) 72%, transparent);
+    --aurora-2: color-mix(in srgb, var(--p-primary-300) 70%, transparent);
+    --aurora-3: color-mix(in srgb, var(--p-primary-300) 80%, transparent);
+
+    /* Glass: the panels (sidebar, topbar, cards) let the aurora through */
+    --glass: rgb(255 255 255 / 0.55);
+    --glass-strong: rgb(255 255 255 / 0.86);
+    --glass-border: rgb(255 255 255 / 0.85);
+    --glass-blur: blur(22px) saturate(1.7);
+    --glass-shadow:
+        0 1px 0 0 rgb(255 255 255 / 0.9) inset,
+        0 0 0 1px color-mix(in srgb, var(--p-primary-900) 6%, transparent),
+        0 24px 48px -28px color-mix(in srgb, var(--p-primary-900) 40%, transparent),
+        0 2px 6px -3px rgb(15 23 42 / 0.08);
+    /* Inset areas inside glass (wells, table heads, tiles) */
+    --well: color-mix(in srgb, var(--p-primary-900) 4%, rgb(255 255 255 / 0.4));
+
+    color-scheme: light;
+}
+
+@supports (color: oklch(from red l c h)) {
+    :root {
+        --aurora-2: oklch(from var(--p-primary-400) calc(l + 0.04) c calc(h + 55) / 0.62);
+    }
+    :root.app-dark {
+        --aurora-2: oklch(from var(--p-primary-500) calc(l * 0.85) c calc(h + 55) / 0.36);
+    }
+}
+
+:root.app-dark {
+    --app-bg: var(--p-surface-950);
+    --app-card: var(--p-surface-900);
+    --app-border: var(--p-surface-800);
+    --app-text: var(--p-surface-0);
+    --app-muted: var(--p-surface-400);
+    --app-hover: var(--p-surface-800);
+    --app-primary-soft: color-mix(in srgb, var(--p-primary-400) 16%, transparent);
+    --app-primary-text: var(--p-primary-300);
+    --app-shadow: none;
+    --chart-neutral: color-mix(in srgb, var(--p-surface-500) 30%, transparent);
+
+    --aurora-base: color-mix(in srgb, var(--p-primary-950) 22%, var(--p-surface-950));
+    --aurora-1: color-mix(in srgb, var(--p-primary-600) 50%, transparent);
+    --aurora-2: color-mix(in srgb, var(--p-primary-700) 45%, transparent);
+    --aurora-3: color-mix(in srgb, var(--p-primary-700) 38%, transparent);
+
+    --glass: color-mix(in srgb, var(--p-surface-900) 58%, transparent);
+    --glass-strong: color-mix(in srgb, var(--p-surface-900) 90%, transparent);
+    --glass-border: rgb(255 255 255 / 0.08);
+    --glass-shadow:
+        0 1px 0 0 rgb(255 255 255 / 0.06) inset,
+        0 24px 56px -28px rgb(0 0 0 / 0.75);
+    --well: rgb(255 255 255 / 0.035);
+
+    color-scheme: dark;
+}
+
+/* Corners follow the preset: Nora is squarer, Lara a little softer than Aura */
+:root[data-preset='lara'] {
+    --radius: 10px;
+    --radius-sm: 8px;
+    --sheet-radius: 1rem;
+}
+
+:root[data-preset='nora'] {
+    --radius: 6px;
+    --radius-sm: 4px;
+    --sheet-radius: 0.6rem;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 14px;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-ui);
+    background: var(--app-bg);
+    color: var(--app-text);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.5;
+}
+
+h1, h2, h3, h4, p {
+    margin: 0;
+}
+
+/* Display type: the wide cut, tight tracking, even figures */
+h1,
+h2,
+.brand-name,
+.card-title,
+.stat-value,
+.kpi-value {
+    font-stretch: var(--display-stretch);
+    letter-spacing: -0.02em;
+}
+
+.stat-value,
+.kpi-value,
+.p-datatable td {
+    font-variant-numeric: tabular-nums;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.muted {
+    color: var(--app-muted);
+}
+
+/* ---------- Menu surfaces: sidebar, slim rail, horizontal bar ---------- */
+
+/* The app floats on the aurora: the sidebar (or rail), the topbar and every
+   card are glass panels. The menu theme tints the sidebar and topbar glass. */
+.layout {
+    --panel: var(--glass);
+    --panel-border: var(--glass-border);
+    --panel-shadow: var(--glass-shadow);
+    --frame: var(--panel);
+    min-height: 100vh;
+}
+
+/* The aurora: any page root with this class gets the glow (the app layout,
+   sign-in pages, the 404). Fixed, so cards drift over it as the page scrolls. */
+.aurora {
+    position: relative;
+    isolation: isolate;
+    background: var(--aurora-base);
+}
+
+.aurora::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(48% 60% at 6% 0%, var(--aurora-1), transparent 70%),
+        radial-gradient(46% 58% at 96% 2%, var(--aurora-2), transparent 70%),
+        radial-gradient(36% 44% at 52% 34%, color-mix(in srgb, var(--aurora-3) 55%, transparent), transparent 70%),
+        radial-gradient(52% 60% at 84% 100%, var(--aurora-3), transparent 72%),
+        radial-gradient(40% 50% at 18% 96%, var(--aurora-2), transparent 70%);
+}
+
+/* A faint grain keeps the gradients from banding and gives the glass some tooth */
+.aurora::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.35;
+    mix-blend-mode: soft-light;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Background setting (theme settings › Background).
+   Subtle, the default: one hue, the light gathered at the top of the screen
+   and fading to a near-neutral page, so data stays the loudest thing.
+   Aurora: the full two-tone sky. Plain: no glow, solid panels. */
+:root[data-backdrop='subtle'] {
+    --aurora-base: color-mix(in srgb, var(--p-primary-50) 55%, var(--p-surface-50));
+    --aurora-1: color-mix(in srgb, var(--p-primary-300) 46%, transparent);
+    --aurora-2: color-mix(in srgb, var(--p-primary-200) 52%, transparent);
+    --aurora-3: color-mix(in srgb, var(--p-primary-200) 34%, transparent);
+    --glass: rgb(255 255 255 / 0.66);
+}
+
+:root.app-dark[data-backdrop='subtle'] {
+    --aurora-base: color-mix(in srgb, var(--p-primary-950) 12%, var(--p-surface-950));
+    --aurora-1: color-mix(in srgb, var(--p-primary-700) 34%, transparent);
+    --aurora-2: color-mix(in srgb, var(--p-primary-800) 30%, transparent);
+    --aurora-3: color-mix(in srgb, var(--p-primary-800) 18%, transparent);
+    --glass: color-mix(in srgb, var(--p-surface-900) 66%, transparent);
+}
+
+:root[data-backdrop='subtle'] .aurora::before {
+    background:
+        radial-gradient(55% 48% at 8% -8%, var(--aurora-1), transparent 70%),
+        radial-gradient(48% 42% at 88% -6%, var(--aurora-2), transparent 70%),
+        radial-gradient(60% 40% at 60% 112%, var(--aurora-3), transparent 70%);
+}
+
+:root[data-backdrop='subtle'] .aurora::after {
+    opacity: 0.2;
+}
+
+:root[data-backdrop='plain'] {
+    --aurora-base: var(--p-surface-50);
+    --glass: var(--p-surface-0);
+    --glass-strong: rgb(255 255 255 / 0.94);
+    --glass-border: var(--p-surface-200);
+    --glass-shadow: 0 1px 2px 0 rgb(15 23 42 / 0.04);
+    --well: var(--p-surface-50);
+}
+
+:root.app-dark[data-backdrop='plain'] {
+    --aurora-base: var(--p-surface-950);
+    --glass: var(--p-surface-900);
+    --glass-strong: color-mix(in srgb, var(--p-surface-900) 96%, transparent);
+    --glass-border: var(--p-surface-800);
+    --glass-shadow: none;
+    --well: rgb(255 255 255 / 0.03);
+}
+
+:root[data-backdrop='plain'] .aurora::before,
+:root[data-backdrop='plain'] .aurora::after {
+    display: none;
+}
+
+/* Density (theme settings › Density): everything is sized in rem, so a
+   smaller root size tightens type, spacing and controls together. */
+:root[data-density='compact'] {
+    font-size: 13px;
+    --inset: 0.5rem;
+}
+
+:root[data-density='compact'] .card {
+    padding: 1.1rem;
+}
+
+:root[data-density='compact'] .card.flush {
+    padding: 0;
+}
+
+:root[data-density='compact'] .card.flush .card-header {
+    padding: 1.1rem 1.1rem 0;
+}
+
+:root[data-density='compact'] .grid {
+    gap: 1rem;
+}
+
+:root[data-density='compact'] .layout-content {
+    padding-top: 1.6rem;
+}
+
+.menu-theme-dark.layout {
+    --panel: color-mix(in srgb, var(--p-surface-950) 84%, transparent);
+    --panel-border: rgb(255 255 255 / 0.08);
+}
+
+.app-dark .menu-theme-dark.layout {
+    --panel: rgb(0 0 0 / 0.42);
+}
+
+.menu-theme-primary.layout {
+    --panel: color-mix(in srgb, var(--p-primary-700) 90%, transparent);
+    --panel-border: rgb(255 255 255 / 0.14);
+}
+
+.app-dark .menu-theme-primary.layout {
+    --panel: color-mix(in srgb, var(--p-primary-900) 80%, transparent);
+}
+
+/* Transparent: the menu sits straight on the aurora */
+.menu-theme-transparent.layout {
+    --panel: transparent;
+    --panel-border: transparent;
+    --panel-shadow: none;
+}
+
+.menu-surface {
+    --sb-bg: var(--panel);
+    --sb-border: transparent;
+    --sb-text: var(--p-surface-600);
+    --sb-title: var(--p-surface-500);
+    --sb-strong: var(--app-text);
+    --sb-hover: rgb(255 255 255 / 0.6);
+    --sb-active-bg: color-mix(in srgb, var(--p-primary-500) 14%, rgb(255 255 255 / 0.7));
+    --sb-active-ring: inset 0 0 0 1px color-mix(in srgb, var(--p-primary-500) 22%, transparent), 0 6px 16px -10px color-mix(in srgb, var(--p-primary-600) 70%, transparent);
+    --sb-active-text: var(--p-primary-700);
+    --sb-active-icon: var(--p-primary-600);
+    --sb-card: color-mix(in srgb, var(--p-primary-500) 10%, rgb(255 255 255 / 0.55));
+    --sb-pop: var(--glass-strong);
+    --sb-pop-border: var(--glass-border);
+    --sb-field: rgb(255 255 255 / 0.6);
+    --sb-field-border: color-mix(in srgb, var(--p-surface-400) 30%, transparent);
+    --sb-avatar-bg: var(--app-primary-soft);
+    --sb-avatar-text: var(--app-primary-text);
+
+    background: var(--sb-bg);
+    color: var(--sb-text);
+}
+
+.app-dark .menu-surface {
+    --sb-text: var(--p-surface-300);
+    --sb-title: var(--p-surface-500);
+    --sb-hover: rgb(255 255 255 / 0.05);
+    --sb-active-bg: color-mix(in srgb, var(--p-primary-400) 16%, transparent);
+    --sb-active-ring: inset 0 0 0 1px color-mix(in srgb, var(--p-primary-400) 24%, transparent), 0 8px 20px -12px color-mix(in srgb, var(--p-primary-400) 60%, transparent);
+    --sb-active-text: #fff;
+    --sb-active-icon: var(--p-primary-300);
+    --sb-card: color-mix(in srgb, var(--p-primary-400) 10%, rgb(255 255 255 / 0.03));
+    --sb-field: rgb(255 255 255 / 0.05);
+    --sb-field-border: rgb(255 255 255 / 0.1);
+}
+
+.menu-theme-dark .menu-surface,
+.menu-theme-primary .menu-surface {
+    --sb-text: rgb(255 255 255 / 0.72);
+    --sb-title: rgb(255 255 255 / 0.5);
+    --sb-strong: #fff;
+    --sb-hover: rgb(255 255 255 / 0.07);
+    --sb-active-bg: rgb(255 255 255 / 0.1);
+    --sb-active-ring: none;
+    --sb-active-text: #fff;
+    --sb-active-icon: var(--p-primary-300);
+    --sb-card: rgb(255 255 255 / 0.06);
+    --sb-pop: var(--p-surface-900);
+    --sb-pop-border: var(--p-surface-700);
+    --sb-field: rgb(255 255 255 / 0.07);
+    --sb-field-border: rgb(255 255 255 / 0.1);
+    --sb-avatar-bg: rgb(255 255 255 / 0.12);
+    --sb-avatar-text: #fff;
+}
+
+.menu-theme-primary .menu-surface {
+    --sb-text: rgb(255 255 255 / 0.84);
+    --sb-title: rgb(255 255 255 / 0.6);
+    --sb-hover: rgb(255 255 255 / 0.1);
+    --sb-active-bg: rgb(255 255 255 / 0.16);
+    --sb-active-icon: #fff;
+    --sb-card: rgb(255 255 255 / 0.1);
+    --sb-pop: var(--frame);
+    --sb-pop-border: rgb(255 255 255 / 0.15);
+    --sb-field: rgb(255 255 255 / 0.12);
+    --sb-field-border: rgb(255 255 255 / 0.16);
+    --sb-avatar-bg: #fff;
+    --sb-avatar-text: var(--p-primary-700);
+}
+
+.menu-theme-primary .app-logo rect,
+.menu-theme-primary .upgrade-icon,
+.menu-theme-primary .upgrade-btn {
+    fill: #fff;
+    background: #fff;
+    color: var(--p-primary-700);
+}
+
+.menu-theme-primary .menu-surface .app-logo circle {
+    fill: var(--p-primary-700);
+}
+
+.menu-theme-primary .menu-surface .app-logo ellipse {
+    stroke: var(--p-primary-700);
+}
+
+/* ---------- Layout shell ---------- */
+
+.layout-sidebar {
+    position: fixed;
+    inset: var(--inset) auto var(--inset) var(--inset);
+    width: var(--sidebar-w);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    background: var(--sb-bg);
+    border: 1px solid var(--panel-border);
+    border-radius: var(--sheet-radius);
+    box-shadow: var(--panel-shadow);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+    transition: transform 0.3s var(--ease-out), width 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Hidden sidebars slide fully off, past their gap */
+.layout {
+    --off-left: translateX(calc(-100% - var(--inset) - 2px));
+}
+
+.layout-main {
+    margin-left: calc(var(--sidebar-w) + var(--inset));
+    padding: 0 var(--inset) var(--inset);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    transition: margin-left 0.3s var(--ease-out), padding 0.25s ease;
+}
+
+/* Pages sit straight on the aurora; their cards are the glass */
+.layout-sheet {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Static */
+.layout-static-inactive .layout-sidebar {
+    transform: var(--off-left);
+}
+.layout-static.layout-static-inactive .layout-main {
+    margin-left: 0;
+}
+
+/* Overlay */
+.layout-overlay .layout-sidebar {
+    transform: var(--off-left);
+}
+.layout-overlay .layout-main {
+    margin-left: 0;
+}
+.layout-overlay.layout-overlay-active .layout-sidebar {
+    transform: none;
+}
+
+/* Slim / Slim+ */
+.layout-slim .layout-main {
+    margin-left: calc(var(--rail-w) + var(--inset));
+}
+.layout-slim-plus .layout-main {
+    margin-left: calc(var(--rail-plus-w) + var(--inset));
+}
+
+/* Reveal / Drawer: an icon rail that expands */
+.layout-reveal .layout-main,
+.layout-drawer .layout-main {
+    margin-left: calc(var(--rail-w) + var(--inset));
+}
+.layout-reveal.layout-reveal-pinned .layout-main {
+    margin-left: calc(var(--sidebar-w) + var(--inset));
+}
+
+/* A sidebar floating over the page lifts and turns more opaque */
+.layout-sidebar.floating,
+.layout-drawer-open .layout-sidebar,
+.layout-overlay-active .layout-sidebar,
+.layout-mobile-active .layout-sidebar {
+    box-shadow: var(--panel-shadow), 0 30px 60px -20px rgb(15 23 42 / 0.35);
+}
+
+.menu-theme-transparent .layout-sidebar.floating,
+.menu-theme-transparent.layout-drawer-open .layout-sidebar,
+.menu-theme-transparent.layout-overlay-active .layout-sidebar,
+.menu-theme-transparent.layout-mobile-active .layout-sidebar {
+    --sb-bg: var(--glass-strong);
+    border-color: var(--glass-border);
+}
+
+/* Horizontal */
+.layout-horizontal .layout-main {
+    margin-left: 0;
+}
+
+/* Phones and small tablets: always a slide-in sidebar */
+.layout-mobile {
+    --inset: 0.5rem;
+}
+.layout-mobile .layout-sidebar {
+    transform: var(--off-left);
+}
+.layout-mobile .layout-main {
+    margin-left: 0;
+}
+.layout-mobile.layout-mobile-active .layout-sidebar {
+    transform: none;
+}
+
+.layout-mask {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: rgb(15 23 42 / 0.45);
+    backdrop-filter: blur(2px);
+    animation: fade-in 0.2s ease;
+}
+
+.layout-content {
+    flex: 1;
+    padding: 2.25rem 0.75rem 2.5rem;
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+/* Inside pages, fills that used to be solid become glass, and PrimeVue's
+   content surfaces (tables, tabs, panels…) let the card's glass show through.
+   Overlays (dialogs, menus, popovers) are teleported out and stay solid. */
+.layout-content {
+    --app-card: var(--glass);
+    --app-bg: var(--well);
+    --app-border: color-mix(in srgb, var(--p-surface-400) 22%, transparent);
+    --app-hover: color-mix(in srgb, var(--p-primary-500) 7%, transparent);
+    --p-datatable-header-background: transparent;
+    --p-datatable-header-cell-background: transparent;
+    --p-datatable-row-background: transparent;
+    --p-datatable-footer-background: transparent;
+    --p-datatable-footer-cell-background: transparent;
+    --p-datatable-row-striped-background: var(--well);
+    --p-paginator-background: transparent;
+    --p-tabs-tablist-background: transparent;
+    --p-tabs-tabpanel-background: transparent;
+    --p-tabs-nav-button-background: transparent;
+    --p-accordion-header-background: transparent;
+    --p-accordion-header-active-background: transparent;
+    --p-accordion-header-active-hover-background: var(--app-hover);
+    --p-accordion-content-background: transparent;
+    --p-panel-background: var(--glass);
+    --p-panel-header-background: transparent;
+    --p-card-background: var(--glass);
+    --p-fieldset-background: transparent;
+    --p-fieldset-legend-background: transparent;
+    --p-toolbar-background: var(--glass);
+    --p-dataview-header-background: transparent;
+    --p-dataview-content-background: transparent;
+    --p-dataview-footer-background: transparent;
+    --p-tree-background: transparent;
+    --p-treetable-header-background: transparent;
+    --p-treetable-header-cell-background: transparent;
+    --p-treetable-row-background: transparent;
+    --p-treetable-footer-background: transparent;
+    --p-treetable-footer-cell-background: transparent;
+    --p-stepper-steppanel-background: transparent;
+    --p-splitter-background: transparent;
+    --p-organizationchart-node-background: var(--glass-strong);
+    --p-timeline-event-marker-background: var(--glass-strong);
+    --p-menu-background: var(--glass);
+    --p-tieredmenu-background: var(--glass);
+    --p-menubar-background: var(--glass);
+    --p-megamenu-background: var(--glass);
+    --p-panelmenu-panel-background: var(--glass);
+    --p-divider-content-background: transparent;
+    --p-datepicker-panel-background: transparent;
+    --p-galleria-thumbnails-content-background: var(--well);
+    --p-fileupload-background: transparent;
+    --p-fileupload-header-background: transparent;
+    /* Form fields: frosted rather than solid white */
+    --field-glass: rgb(255 255 255 / 0.72);
+    --p-inputtext-background: var(--field-glass);
+    --p-textarea-background: var(--field-glass);
+    --p-select-background: var(--field-glass);
+    --p-multiselect-background: var(--field-glass);
+    --p-autocomplete-background: var(--field-glass);
+    --p-cascadeselect-background: var(--field-glass);
+    --p-treeselect-background: var(--field-glass);
+    --p-inputgroup-addon-background: var(--well);
+    --p-listbox-background: var(--field-glass);
+}
+
+.app-dark .layout-content {
+    --field-glass: rgb(255 255 255 / 0.04);
+}
+
+.layout-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 0 0.75rem;
+    padding: 1.25rem 0;
+    font-size: 0.875rem;
+    color: var(--app-muted);
+    border-top: 1px solid color-mix(in srgb, var(--p-surface-400) 22%, transparent);
+}
+
+@media (max-width: 991px) {
+    .layout-content {
+        padding: 1.5rem 0.25rem 1.5rem;
+    }
+    .layout-footer {
+        margin: 0 0.25rem;
+        padding: 1rem 0;
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+}
+
+/* ---------- Sidebar ---------- */
+
+.sidebar-header {
+    height: var(--topbar-h);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1rem 0 1.25rem;
+    flex-shrink: 0;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.app-logo {
+    width: 2rem;
+    height: 2rem;
+    flex-shrink: 0;
+}
+
+/* The satellite rides the logo's ring: once per navigation, on hover, and
+   continuously while a slow page loads. */
+.app-logo .satellite {
+    offset-path: path('M 5 16 A 11 5 0 1 1 27 16 A 11 5 0 1 1 5 16');
+    offset-distance: 50%; /* far end of the ring, clear of the planet */
+    offset-rotate: 0deg;
+}
+
+.app-logo.orbiting .satellite,
+.brand:hover .app-logo .satellite,
+.rail-brand:hover .app-logo .satellite {
+    animation: orbit 1s var(--ease-out);
+}
+
+.app-logo.loading .satellite {
+    animation: orbit 0.9s linear infinite;
+}
+
+@keyframes orbit {
+    from {
+        offset-distance: 50%;
+    }
+    to {
+        offset-distance: 150%;
+    }
+}
+
+.brand-name {
+    font-size: 1.3rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--sb-strong, var(--app-text));
+}
+
+.anchor-btn {
+    width: 2rem;
+    height: 2rem;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--sb-text);
+    cursor: pointer;
+}
+
+.anchor-btn:hover,
+.anchor-btn.pinned {
+    background: var(--sb-hover);
+    color: var(--sb-strong);
+}
+
+.sidebar-nav {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 0.25rem 0.85rem 1rem;
+    scrollbar-width: thin;
+}
+
+.menu,
+.menu ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.menu-section {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--sb-title);
+    padding: 1.25rem 0.75rem 0.45rem;
+    white-space: nowrap;
+}
+
+.menu-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    padding: 0.6rem 0.75rem;
+    margin-bottom: 2px;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--sb-text);
+    font: inherit;
+    font-weight: 500;
+    text-align: left;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+}
+
+.menu-link:hover {
+    background: var(--sb-hover);
+    color: var(--sb-strong);
+}
+
+.menu-link.is-static {
+    cursor: default;
+}
+
+.menu-link:focus-visible {
+    outline: 2px solid var(--p-primary-color);
+    outline-offset: -2px;
+}
+
+/* The current page is drawn as a small piece of the sheet */
+.menu-link.active {
+    background: var(--sb-active-bg);
+    box-shadow: var(--sb-active-ring, none);
+    color: var(--sb-active-text);
+    font-weight: 600;
+}
+
+.menu-link.active .menu-icon {
+    color: var(--sb-active-icon);
+}
+
+.menu-link.has-active {
+    color: var(--sb-strong);
+}
+
+.menu-icon {
+    font-size: 1.05rem;
+    width: 1.25rem;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.menu-label {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.menu-dot {
+    width: 1.25rem;
+    display: flex;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.menu-dot::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.5;
+}
+
+.menu-link.active .menu-dot::before {
+    opacity: 1;
+    background: var(--sb-active-icon);
+}
+
+.menu-badge {
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.1rem 0.5rem;
+    border-radius: 999px;
+    background: var(--sb-active-bg);
+    color: var(--sb-active-text);
+}
+
+.menu-toggler {
+    font-size: 0.75rem;
+    transition: transform 0.2s;
+}
+
+.menu-toggler.rotated {
+    transform: rotate(180deg);
+}
+
+.submenu {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.25s ease;
+}
+
+.submenu.open {
+    grid-template-rows: 1fr;
+}
+
+.submenu > ul {
+    overflow: hidden;
+    padding-left: 0.5rem !important;
+}
+
+.sidebar-footer {
+    padding: 0.85rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.upgrade-card {
+    position: relative;
+    overflow: hidden;
+    padding: 1rem;
+    border-radius: var(--radius);
+    background: var(--sb-card);
+    color: var(--sb-text);
+    font-size: 0.85rem;
+}
+
+.upgrade-card::after {
+    content: '';
+    position: absolute;
+    right: -30px;
+    top: -30px;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 14px solid var(--sb-active-bg);
+}
+
+.upgrade-icon {
+    width: 2rem;
+    height: 2rem;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    background: var(--p-primary-color);
+    color: var(--p-primary-contrast-color);
+    margin-bottom: 0.6rem;
+}
+
+.upgrade-title {
+    font-weight: 700;
+    color: var(--sb-strong);
+    margin-bottom: 0.2rem;
+}
+
+.upgrade-btn {
+    margin-top: 0.75rem;
+    width: 100%;
+    padding: 0.5rem;
+    border: 0;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    background: var(--p-primary-color);
+    color: var(--p-primary-contrast-color);
+    transition: filter 0.15s;
+}
+
+.upgrade-btn:hover {
+    filter: brightness(1.08);
+}
+
+.sidebar-user {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.5rem;
+    border-radius: var(--radius-sm);
+    color: var(--sb-text);
+}
+
+.sidebar-user:hover {
+    background: var(--sb-hover);
+}
+
+.sidebar-user-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+.sidebar-user-info strong {
+    color: var(--sb-strong);
+}
+
+.user-avatar.p-avatar {
+    background: var(--sb-avatar-bg, var(--app-primary-soft));
+    color: var(--sb-avatar-text, var(--app-primary-text));
+    font-weight: 700;
+    font-size: 0.85rem;
+}
+
+/* Collapsed to an icon rail (reveal / drawer) */
+.layout-sidebar.collapsed {
+    width: var(--rail-w);
+}
+
+.layout-sidebar.collapsed .brand-name,
+.layout-sidebar.collapsed .menu-label,
+.layout-sidebar.collapsed .menu-badge,
+.layout-sidebar.collapsed .menu-toggler,
+.layout-sidebar.collapsed .submenu,
+.layout-sidebar.collapsed .menu-section span,
+.layout-sidebar.collapsed .upgrade-card,
+.layout-sidebar.collapsed .sidebar-user-info,
+.layout-sidebar.collapsed .sidebar-user > .pi {
+    display: none;
+}
+
+.layout-sidebar.collapsed .sidebar-header {
+    justify-content: center;
+    padding: 0;
+}
+
+.layout-sidebar.collapsed .sidebar-nav {
+    padding: 0.25rem 0.75rem 1rem;
+    scrollbar-width: none;
+}
+
+.layout-sidebar.collapsed .menu-section {
+    padding: 0.6rem 0.4rem;
+}
+
+.layout-sidebar.collapsed .menu-section::after {
+    content: '';
+    display: block;
+    height: 1px;
+    background: var(--sb-title);
+    opacity: 0.3;
+}
+
+.layout-sidebar.collapsed .menu-link {
+    justify-content: center;
+    padding: 0.65rem 0;
+}
+
+.layout-sidebar.collapsed .menu-dot {
+    display: none;
+}
+
+.layout-sidebar.collapsed .sidebar-footer {
+    align-items: center;
+    padding: 0.85rem 0.5rem;
+}
+
+/* ---------- Gliding highlight (sidebar, rail, horizontal bar) ---------- */
+
+.sidebar-nav,
+.rail-nav,
+.layout-hmenu {
+    position: relative;
+}
+
+.menu-glider {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 0;
+    pointer-events: none;
+    border-radius: var(--radius-sm);
+    background: var(--sb-active-bg);
+    box-shadow: var(--sb-active-ring, none);
+    transition:
+        transform var(--dur-move) var(--ease-spring),
+        width var(--dur-move) var(--ease-out),
+        height var(--dur-move) var(--ease-out),
+        opacity var(--dur-state) ease;
+    will-change: transform;
+}
+
+.sidebar-nav > .menu,
+.rail-nav > ul,
+.layout-hmenu > ul {
+    position: relative;
+    z-index: 1;
+}
+
+/* Inside these bars the glider draws the active background */
+.sidebar-nav .menu-link.active,
+.sidebar-nav .menu-link.active:hover,
+.rail-nav .rail-btn.active,
+.rail-nav .rail-btn.active:hover,
+.layout-hmenu > ul > li > .hmenu-btn.active,
+.layout-hmenu > ul > li > .hmenu-btn.active:hover {
+    background: transparent;
+    box-shadow: none;
+}
+
+/* ---------- Slim rail ---------- */
+
+.layout-rail {
+    position: fixed;
+    inset: var(--inset) auto var(--inset) var(--inset);
+    z-index: 1000;
+    width: var(--rail-w);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.85rem 0;
+    background: var(--sb-bg);
+    border: 1px solid var(--panel-border);
+    border-radius: var(--sheet-radius);
+    box-shadow: var(--panel-shadow);
+}
+
+.layout-rail.plus {
+    width: var(--rail-plus-w);
+}
+
+.rail-brand {
+    margin-bottom: 1rem;
+}
+
+.rail-brand .app-logo {
+    width: 2.25rem;
+    height: 2.25rem;
+}
+
+.rail-nav {
+    flex: 1;
+    width: 100%;
+    overflow-y: auto;
+    padding: 0 0.6rem;
+    scrollbar-width: none;
+}
+
+.rail-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.rail-btn {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.75rem 0.25rem;
+    margin-bottom: 3px;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--sb-text);
+    font: inherit;
+    font-size: 0.68rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+}
+
+.rail-btn i {
+    font-size: 1.15rem;
+}
+
+.rail-btn:hover,
+.rail-btn.open {
+    background: var(--sb-hover);
+    color: var(--sb-strong);
+}
+
+.rail-btn.active {
+    background: var(--sb-active-bg);
+    box-shadow: var(--sb-active-ring, none);
+    color: var(--sb-active-text);
+}
+
+.rail-btn.active i {
+    color: var(--sb-active-icon);
+}
+
+.rail-btn:focus-visible,
+.hmenu-btn:focus-visible {
+    outline: 2px solid var(--p-primary-color);
+    outline-offset: -2px;
+}
+
+.rail-label {
+    line-height: 1.15;
+    text-align: center;
+}
+
+.rail-user {
+    margin-top: 0.75rem;
+}
+
+/* Flyouts shared by the rail and the horizontal bar */
+.menu-flyout {
+    background: var(--sb-pop);
+    border: 1px solid var(--sb-pop-border);
+    border-radius: var(--radius);
+    box-shadow: var(--glass-shadow), 0 24px 48px -16px rgb(15 23 42 / 0.28);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+    padding: 0.6rem;
+    z-index: 1001;
+    overflow-y: auto;
+}
+
+.rail-flyout {
+    position: fixed;
+    left: calc(var(--rail-w) + var(--inset) + 0.5rem);
+    width: 16rem;
+    max-height: calc(100vh - 1rem);
+}
+
+.plus .rail-flyout {
+    left: calc(var(--rail-plus-w) + var(--inset) + 0.5rem);
+}
+
+.flyout-title {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--sb-title);
+    padding: 0.35rem 0.75rem 0.6rem;
+}
+
+.flyout-enter-active,
+.flyout-leave-active {
+    transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.flyout-enter-from,
+.flyout-leave-to {
+    opacity: 0;
+    transform: translateY(-4px);
+}
+
+/* ---------- Horizontal menu ---------- */
+
+.layout-hmenu {
+    padding: 0 1rem 0.6rem;
+}
+
+.layout-hmenu > ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+}
+
+.hmenu-item {
+    position: relative;
+}
+
+.hmenu-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.8rem;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--sb-text);
+    font: inherit;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+}
+
+.hmenu-btn:hover,
+.hmenu-btn.open {
+    background: var(--sb-hover);
+    color: var(--sb-strong);
+}
+
+.hmenu-btn.active {
+    background: var(--sb-active-bg);
+    box-shadow: var(--sb-active-ring, none);
+    color: var(--sb-active-text);
+    font-weight: 600;
+}
+
+.hmenu-btn.active > .pi:first-child {
+    color: var(--sb-active-icon);
+}
+
+.hmenu-caret {
+    font-size: 0.65rem;
+}
+
+.hmenu-drop {
+    position: absolute;
+    top: calc(100% + 0.4rem);
+    left: 0;
+    min-width: 15rem;
+    max-height: 70vh;
+}
+
+.hmenu-drop.end {
+    left: auto;
+    right: 0;
+}
+
+/* ---------- Topbar ---------- */
+
+/* A floating glass bar; the page blurs as it scrolls beneath */
+.layout-topbar {
+    position: sticky;
+    top: var(--inset);
+    z-index: 900;
+    margin-top: var(--inset);
+    background: var(--sb-bg);
+    color: var(--sb-text);
+    border: 1px solid var(--panel-border);
+    border-radius: var(--sheet-radius);
+    box-shadow: var(--panel-shadow);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+}
+
+/* Transparent menus still need a bar behind the topbar once the page scrolls under it */
+.menu-theme-transparent .layout-topbar {
+    --sb-bg: color-mix(in srgb, var(--aurora-base) 55%, transparent);
+}
+
+.layout-topbar .p-button.p-button-text.p-button-secondary {
+    color: var(--sb-text);
+}
+
+.layout-topbar .p-button.p-button-text.p-button-secondary:not(:disabled):hover {
+    background: var(--sb-hover);
+    color: var(--sb-strong);
+}
+
+.layout-topbar .p-overlaybadge .p-badge {
+    outline-color: var(--sb-bg);
+}
+
+.topbar-row {
+    height: var(--topbar-h);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0 1.5rem 0 1rem;
+}
+
+.topbar-brand {
+    margin: 0 0.75rem 0 0.25rem;
+}
+
+.topbar-brand .brand-name {
+    color: var(--sb-strong);
+}
+
+.topbar-crumbs {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.95rem;
+    white-space: nowrap;
+    min-width: 0;
+}
+
+.topbar-crumbs .current {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.topbar-crumbs .pi {
+    font-size: 0.75rem;
+}
+
+.topbar-crumbs .muted {
+    color: var(--sb-title);
+}
+
+.topbar-crumbs .current {
+    font-weight: 600;
+    color: var(--sb-strong);
+}
+
+.topbar-spacer {
+    flex: 1;
+}
+
+/* Looks like a search field; opens the ⌘K command palette */
+.topbar-search {
+    width: 18rem;
+    height: 2.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0 0.5rem 0 0.95rem;
+    border: 1px solid var(--sb-field-border);
+    border-radius: 999px;
+    background: var(--sb-field);
+    color: var(--sb-title);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color var(--dur-state) ease, box-shadow var(--dur-state) ease;
+}
+
+.topbar-search:hover {
+    border-color: var(--sb-title);
+}
+
+.topbar-search:focus-visible {
+    outline: 2px solid var(--p-primary-color);
+    outline-offset: 2px;
+}
+
+.topbar-search-text {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.topbar-search kbd {
+    font: inherit;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--sb-title);
+    border: 1px solid var(--sb-field-border);
+    border-radius: 6px;
+    padding: 0.05rem 0.4rem;
+    white-space: nowrap;
+}
+
+.topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.topbar-profile {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-left: 0.5rem;
+    padding: 0.25rem 0.6rem 0.25rem 0.25rem;
+    border: 1px solid var(--sb-field-border);
+    border-radius: 999px;
+    background: var(--sb-field);
+    color: var(--sb-strong);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.topbar-profile:hover {
+    border-color: var(--sb-title);
+}
+
+.topbar-profile .pi {
+    font-size: 0.7rem;
+    color: var(--sb-title);
+}
+
+/* Narrower screens: the search becomes an icon button */
+@media (max-width: 1100px) {
+    .topbar-search {
+        width: 2.5rem;
+        padding: 0;
+        justify-content: center;
+        border-color: transparent;
+        background: transparent;
+        color: var(--sb-text);
+    }
+    .topbar-search:hover {
+        background: var(--sb-hover);
+        border-color: transparent;
+        color: var(--sb-strong);
+    }
+    .topbar-search-text,
+    .topbar-search kbd {
+        display: none;
+    }
+}
+
+@media (max-width: 640px) {
+    .topbar-row {
+        padding: 0 0.75rem;
+        gap: 0.25rem;
+    }
+    .topbar-crumbs .muted,
+    .topbar-profile-name,
+    .topbar-profile .pi {
+        display: none;
+    }
+    .topbar-profile {
+        padding: 0.2rem;
+        margin-left: 0.25rem;
+    }
+}
+
+.notif-panel {
+    width: min(22rem, calc(100vw - 2rem));
+}
+
+.notif-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.notif-panel ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.notif-panel li {
+    display: flex;
+    gap: 0.75rem;
+    padding: 0.65rem 0.5rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+}
+
+.notif-panel li.unread {
+    background: var(--app-primary-soft);
+}
+
+.notif-panel li .muted {
+    font-size: 0.8rem;
+}
+
+.notif-icon {
+    flex-shrink: 0;
+    width: 2.1rem;
+    height: 2.1rem;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+}
+
+/* ---------- Command palette (⌘K) ---------- */
+
+.palette-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1200;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 12vh 1rem 1rem;
+    background: rgb(15 23 42 / 0.32);
+    backdrop-filter: blur(6px) saturate(140%);
+}
+
+.app-dark .palette-backdrop {
+    background: rgb(0 0 0 / 0.5);
+}
+
+.palette {
+    width: min(40rem, 100%);
+    display: flex;
+    flex-direction: column;
+    background: var(--app-card);
+    color: var(--app-text);
+    border: 1px solid var(--app-border);
+    border-radius: calc(var(--radius) + 4px);
+    box-shadow:
+        0 1px 0 rgb(255 255 255 / 0.04) inset,
+        0 28px 70px -18px rgb(15 23 42 / 0.45);
+    overflow: hidden;
+    transform-origin: 50% 0;
+}
+
+.palette-search {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0 1.1rem;
+    border-bottom: 1px solid var(--app-border);
+}
+
+.palette-search .pi {
+    color: var(--app-muted);
+    font-size: 1.05rem;
+}
+
+.palette-search input {
+    flex: 1;
+    min-width: 0;
+    height: 3.6rem;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--app-text);
+    font: inherit;
+    font-size: 1.1rem;
+}
+
+.palette-search input::placeholder {
+    color: var(--app-muted);
+}
+
+.palette kbd {
+    font: inherit;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--app-muted);
+    border: 1px solid var(--app-border);
+    border-radius: 6px;
+    padding: 0.05rem 0.4rem;
+    background: var(--app-bg);
+}
+
+.palette-body {
+    overflow: hidden;
+    transition: height var(--dur-move) var(--ease-out);
+}
+
+.palette-list {
+    position: relative;
+    max-height: min(58vh, 26rem);
+    overflow-y: auto;
+    padding: 0.4rem 0.5rem 0.6rem;
+    scrollbar-width: thin;
+    overscroll-behavior: contain;
+}
+
+.palette-glider {
+    background: var(--app-primary-soft);
+    box-shadow: none;
+    transition:
+        transform 220ms var(--ease-out),
+        width 220ms var(--ease-out),
+        height 220ms var(--ease-out),
+        opacity var(--dur-state) ease;
+}
+
+.palette-group {
+    position: relative;
+    z-index: 1;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--app-muted);
+    padding: 0.75rem 0.75rem 0.35rem;
+}
+
+.palette-item {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 2.65rem;
+    padding: 0.45rem 0.75rem;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    color: var(--app-text);
+}
+
+.palette-item.active {
+    color: var(--app-primary-text);
+}
+
+.palette-icon {
+    width: 1.25rem;
+    text-align: center;
+    color: var(--app-muted);
+}
+
+.palette-item.active .palette-icon {
+    color: inherit;
+}
+
+.palette-swatch {
+    width: 0.9rem;
+    height: 0.9rem;
+    margin: 0 0.18rem;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px var(--app-card), 0 0 0 3px var(--app-border);
+}
+
+.palette-label {
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.palette-label mark {
+    background: none;
+    color: var(--app-primary-text);
+    font-weight: 700;
+}
+
+.palette-hint {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.85rem;
+    color: var(--app-muted);
+}
+
+.palette-current {
+    margin-left: auto;
+    font-size: 0.8rem;
+    color: var(--app-primary-text);
+}
+
+.palette-hint + .palette-current,
+.palette-current + .palette-enter {
+    margin-left: 0;
+}
+
+.palette-enter {
+    margin-left: auto;
+}
+
+.palette-empty {
+    padding: 1.5rem 0.75rem;
+    color: var(--app-muted);
+    text-align: center;
+}
+
+.palette-foot {
+    display: flex;
+    gap: 1.25rem;
+    padding: 0.6rem 1.1rem;
+    border-top: 1px solid var(--app-border);
+    font-size: 0.8rem;
+    color: var(--app-muted);
+}
+
+.palette-foot kbd {
+    margin-right: 0.25rem;
+}
+
+/* Opening: the backdrop fades and the panel springs into place */
+.palette-enter-active {
+    transition: opacity 200ms ease;
+}
+
+.palette-enter-active .palette {
+    transition:
+        transform 340ms var(--ease-spring),
+        opacity 200ms ease;
+}
+
+.palette-leave-active,
+.palette-leave-active .palette {
+    transition: opacity 140ms ease, transform 140ms ease;
+}
+
+.palette-enter-from,
+.palette-leave-to {
+    opacity: 0;
+}
+
+.palette-enter-from .palette {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+}
+
+.palette-leave-to .palette {
+    transform: scale(0.98);
+}
+
+/* Phones: a sheet that drops from the top */
+@media (max-width: 640px) {
+    .palette-backdrop {
+        padding: 0;
+    }
+    .palette {
+        width: 100%;
+        border-width: 0 0 1px;
+        border-radius: 0 0 calc(var(--radius) + 4px) calc(var(--radius) + 4px);
+    }
+    .palette-enter-from .palette {
+        transform: translateY(-16px);
+    }
+    .palette-hint,
+    .palette-foot {
+        display: none;
+    }
+}
+
+/* ---------- Tones (icon chips, badges) ---------- */
+
+.tone-primary { background: var(--app-primary-soft); color: var(--app-primary-text); }
+.tone-green { background: color-mix(in srgb, #10b981 14%, transparent); color: #059669; }
+.tone-amber { background: color-mix(in srgb, #f59e0b 16%, transparent); color: #d97706; }
+.tone-rose { background: color-mix(in srgb, #f43f5e 14%, transparent); color: #e11d48; }
+.tone-sky { background: color-mix(in srgb, #0ea5e9 14%, transparent); color: #0284c7; }
+.app-dark .tone-green { color: #34d399; }
+.app-dark .tone-amber { color: #fbbf24; }
+.app-dark .tone-rose { color: #fb7185; }
+.app-dark .tone-sky { color: #38bdf8; }
+
+/* ---------- Configurator ---------- */
+
+.config-drawer.p-drawer {
+    width: 23rem;
+}
+
+.config-section {
+    margin-bottom: 1.6rem;
+}
+
+.config-section h4 {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--app-text);
+    margin-bottom: 0.75rem;
+}
+
+.config-note {
+    font-size: 0.8rem;
+    color: var(--app-muted);
+    margin-top: 0.6rem;
+}
+
+.swatches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.swatch {
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 50%;
+    border: 0;
+    cursor: pointer;
+    outline: 2px solid transparent;
+    outline-offset: 7px;
+    transition:
+        transform 0.15s,
+        outline-color 0.2s ease,
+        outline-offset var(--dur-move) var(--ease-spring);
+}
+
+.swatch.selected {
+    outline-offset: 2px;
+}
+
+.swatch:hover {
+    transform: scale(1.12);
+}
+
+.swatch.selected,
+.swatch:focus-visible {
+    outline-color: var(--app-text);
+}
+
+.swatch:focus-visible:not(.selected) {
+    outline-offset: 2px;
+}
+
+.option-grid {
+    display: grid;
+    gap: 0.5rem;
+}
+
+.option-grid.cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.option-grid.cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.option {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.55rem 0.6rem;
+    border: 1px solid var(--app-border);
+    border-radius: var(--radius-sm);
+    background: var(--app-card);
+    color: var(--app-text);
+    font: inherit;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+}
+
+.option:hover {
+    border-color: var(--p-primary-color);
+}
+
+.option.selected {
+    border-color: var(--p-primary-color);
+    background: var(--app-primary-soft);
+    color: var(--app-primary-text);
+}
+
+.option:focus-visible {
+    outline: 2px solid var(--p-primary-color);
+    outline-offset: 2px;
+}
+
+.menu-option {
+    justify-content: flex-start;
+}
+
+/* Tiny layout pictograms for the menu types */
+.mini-layout {
+    position: relative;
+    width: 2rem;
+    height: 1.4rem;
+    border-radius: 4px;
+    border: 1px solid currentColor;
+    opacity: 0.8;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.mini-nav {
+    position: absolute;
+    background: currentColor;
+    opacity: 0.55;
+    inset: 0 auto 0 0;
+    width: 35%;
+}
+
+.mini-overlay .mini-nav {
+    width: 45%;
+    opacity: 0.35;
+    box-shadow: 2px 0 0 currentColor;
+}
+
+.mini-slim .mini-nav,
+.mini-reveal .mini-nav,
+.mini-drawer .mini-nav {
+    width: 16%;
+}
+
+.mini-slim-plus .mini-nav {
+    width: 24%;
+}
+
+.mini-reveal .mini-nav::after,
+.mini-drawer .mini-nav::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    left: 100%;
+    width: 120%;
+    background: currentColor;
+    opacity: 0.35;
+}
+
+.mini-drawer .mini-nav::after {
+    width: 180%;
+}
+
+.mini-horizontal .mini-nav {
+    inset: 0 0 auto 0;
+    width: auto;
+    height: 30%;
+}
+
+.theme-dot {
+    width: 0.9rem;
+    height: 0.9rem;
+    border-radius: 50%;
+    border: 1px solid var(--app-border);
+    flex-shrink: 0;
+}
+
+.dot-scheme {
+    background: var(--app-card);
+}
+
+.dot-dark {
+    background: var(--p-surface-900);
+}
+
+.dot-primary {
+    background: var(--p-primary-700);
+}
+
+.dot-transparent {
+    background: repeating-conic-gradient(var(--app-border) 0 25%, transparent 0 50%) 0 0 / 6px 6px;
+}
+
+.backdrop-option {
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 0.6rem 0.5rem 0.5rem;
+}
+
+.mini-backdrop {
+    width: 100%;
+    height: 1.9rem;
+    border-radius: 5px;
+    border: 1px solid var(--app-border);
+    background-color: var(--p-surface-50);
+}
+
+.app-dark .mini-backdrop {
+    background-color: var(--p-surface-950);
+}
+
+.mini-bd-subtle {
+    background-image: radial-gradient(80% 90% at 15% -20%, color-mix(in srgb, var(--p-primary-400) 45%, transparent), transparent 70%);
+}
+
+.mini-bd-aurora {
+    background-image:
+        radial-gradient(70% 110% at 0% 0%, color-mix(in srgb, var(--p-primary-400) 80%, transparent), transparent 70%),
+        radial-gradient(70% 110% at 100% 100%, color-mix(in srgb, var(--p-primary-300) 80%, transparent), transparent 70%);
+}
+
+/* ---------- Page scaffolding ---------- */
+
+.page-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+}
+
+.page-header h1 {
+    font-size: clamp(1.8rem, 1.2rem + 1.2vw, 2.5rem);
+    font-weight: 680;
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+}
+
+.page-header p {
+    color: var(--app-muted);
+    margin-top: 0.25rem;
+}
+
+.page-actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+.grid > * {
+    grid-column: span 12;
+    min-width: 0;
+}
+
+/* Half width at every size, e.g. small stat cards two-up on phones */
+.grid > .xs-6 {
+    grid-column: span 6;
+}
+
+@media (min-width: 768px) {
+    .grid > .md-6 { grid-column: span 6; }
+}
+
+@media (min-width: 1200px) {
+    .grid > .xl-3 { grid-column: span 3; }
+    .grid > .xl-4 { grid-column: span 4; }
+    .grid > .xl-5 { grid-column: span 5; }
+    .grid > .xl-6 { grid-column: span 6; }
+    .grid > .xl-7 { grid-column: span 7; }
+    .grid > .xl-8 { grid-column: span 8; }
+}
+
+.card {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius);
+    padding: 1.35rem;
+    box-shadow: var(--glass-shadow);
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+    flex-wrap: wrap;
+}
+
+.card-title {
+    font-size: 1.05rem;
+    font-weight: 620;
+}
+
+.card-subtitle {
+    font-size: 0.875rem;
+    color: var(--app-muted);
+    margin-top: 0.15rem;
+}
+
+.card.flush {
+    padding: 0;
+    overflow: hidden;
+}
+
+.card.flush .card-header {
+    padding: 1.35rem 1.35rem 0;
+}
+
+.icon-chip {
+    width: 2.5rem;
+    height: 2.5rem;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+/* Quiet chip for headline figures: the number carries the color, not the icon */
+.icon-chip.neutral {
+    width: 2.25rem;
+    height: 2.25rem;
+    font-size: 0.95rem;
+    border-radius: var(--radius-sm);
+    background: var(--app-bg);
+    border: 1px solid var(--app-border);
+    color: var(--app-muted);
+}
+
+.avatar-cell {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.avatar-cell .name {
+    font-weight: 600;
+}
+
+.avatar-cell .sub {
+    font-size: 0.82rem;
+    color: var(--app-muted);
+}
+
+.initials {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.delta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+}
+
+.delta .pi {
+    font-size: 0.65rem;
+}
+
+.mono {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Route change: the old page fades out quickly; the new page's blocks cascade in (see cascade() in useMotion.js) */
+.page-enter-active {
+    transition: opacity var(--dur-state) ease;
+}
+
+.page-leave-active {
+    transition: opacity 120ms ease, transform 120ms ease;
+}
+
+.page-enter-from {
+    opacity: 0;
+}
+
+.page-leave-to {
+    opacity: 0;
+    transform: scale(0.995);
+}
+
+/* Micro-interactions */
+button.p-button,
+a.p-button {
+    transition:
+        background-color 0.2s,
+        color 0.2s,
+        border-color 0.2s,
+        box-shadow 0.2s,
+        outline-color 0.2s,
+        transform 120ms var(--ease-out);
+}
+
+button.p-button:not(:disabled):active,
+a.p-button:active {
+    transform: scale(0.97);
+}
+
+/* Items of a menu group settle in as it opens */
+.submenu > ul > li {
+    transition: opacity 0.2s ease, transform var(--dur-move) var(--ease-out);
+}
+
+.submenu:not(.open) > ul > li {
+    opacity: 0;
+    transform: translateY(-4px);
+}
+
+.layout-topbar .p-overlaybadge .p-badge {
+    animation: badge-pop 480ms var(--ease-spring) 700ms backwards;
+}
+
+@keyframes badge-pop {
+    from {
+        transform: translate(50%, -50%) scale(0);
+    }
+}
+
+/* Theme changes (View Transitions): the circle reveal is driven from layout.js */
+:root[data-reveal='circle']::view-transition-old(root),
+:root[data-reveal='circle']::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+
+:root[data-reveal='fade']::view-transition-old(root),
+:root[data-reveal='fade']::view-transition-new(root) {
+    animation-duration: 260ms;
+    animation-timing-function: var(--ease-out);
+}
+
+@keyframes fade-in {
+    from { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
+
+/* PrimeVue component tweaks */
+.p-datatable .p-datatable-thead > tr > th {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--app-muted);
+    background: var(--well);
+}
+
+.p-datatable .p-datatable-tbody > tr > td {
+    border-color: var(--app-border);
+}
+
+.p-paginator {
+    background: transparent;
+}
