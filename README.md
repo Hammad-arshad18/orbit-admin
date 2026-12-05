@@ -2,6 +2,8 @@
 
 An admin dashboard template built with Vue 3, PrimeVue 4 (MIT) and Chart.js. Version 1.0.0; see `CHANGELOG.md`.
 
+Live demo: https://hammad-arshad18.github.io/orbit-admin/
+
 ## Run it
 
 Needs Node.js 20.19 or newer (22 LTS recommended).
