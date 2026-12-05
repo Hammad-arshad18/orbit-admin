@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="/marketing/store/cover-2560x1440.png" alt="Orbit Admin: e-commerce dashboard in light mode and product analytics in dark mode" width="100%" />
+  <img src="../marketing/store/cover-2560x1440.png" alt="Orbit Admin: e-commerce dashboard in light mode and product analytics in dark mode" width="100%" />
 </p>
 
 # Orbit Admin
@@ -12,21 +12,21 @@ This is the development repository. Buyers get the zip that `npm run release` bu
 
 | | |
 | --- | --- |
-| ![E-commerce dashboard](/marketing/screenshots/01-dashboard-ecommerce.png) | ![Product analytics in dark mode](/marketing/screenshots/02-analytics-dark.png) |
+| ![E-commerce dashboard](../marketing/screenshots/01-dashboard-ecommerce.png) | ![Product analytics in dark mode](../marketing/screenshots/02-analytics-dark.png) |
 | E-commerce dashboard | Product analytics, dark mode |
-| ![Projects kanban board](/marketing/screenshots/03-projects-board.png) | ![Checkout](/marketing/screenshots/04-checkout.png) |
+| ![Projects kanban board](../marketing/screenshots/03-projects-board.png) | ![Checkout](../marketing/screenshots/04-checkout.png) |
 | Projects: kanban board and roadmap | Four-step checkout |
-| ![Order history in dark mode](/marketing/screenshots/05-order-history-dark.png) | ![Orbit components gallery](/marketing/screenshots/06-components.png) |
+| ![Order history in dark mode](../marketing/screenshots/05-order-history-dark.png) | ![Orbit components gallery](../marketing/screenshots/06-components.png) |
 | Order history with shipment tracking | Component gallery |
-| ![Banking dashboard with horizontal menu](/marketing/screenshots/07-banking-horizontal.png) | ![Theme settings panel](/marketing/screenshots/08-theme-settings.png) |
+| ![Banking dashboard with horizontal menu](../marketing/screenshots/07-banking-horizontal.png) | ![Theme settings panel](../marketing/screenshots/08-theme-settings.png) |
 | Banking, horizontal menu, Nora preset | Theme settings |
-| ![Command palette](/marketing/screenshots/09-command-palette-dark.png) | ![Sign-in page](/marketing/screenshots/10-login.png) |
+| ![Command palette](../marketing/screenshots/09-command-palette-dark.png) | ![Sign-in page](../marketing/screenshots/10-login.png) |
 | ⌘K command palette | Sign in |
 
 <p align="center">
-  <img src="/marketing/screenshots/11-mobile-dashboard.png" alt="Dashboard on a phone" width="260" />
+  <img src="../marketing/screenshots/11-mobile-dashboard.png" alt="Dashboard on a phone" width="260" />
   &nbsp;&nbsp;
-  <img src="/marketing/screenshots/12-mobile-orders-dark.png" alt="Order history on a phone in dark mode" width="260" />
+  <img src="../marketing/screenshots/12-mobile-orders-dark.png" alt="Order history on a phone in dark mode" width="260" />
 </p>
 
 ## What's inside
@@ -71,4 +71,4 @@ This writes `release/orbit-admin-<version>.zip` with the full project, a starter
 
 ## License
 
-Commercial. See [`LICENSE.md`](/LICENSE.md). Built on MIT-licensed Vue, PrimeVue and Chart.js; see [`THIRD-PARTY-NOTICES.md`](/THIRD-PARTY-NOTICES.md).
+Commercial. See [`LICENSE.md`](../LICENSE.md). Built on MIT-licensed Vue, PrimeVue and Chart.js; see [`THIRD-PARTY-NOTICES.md`](../THIRD-PARTY-NOTICES.md).
