@@ -5,6 +5,14 @@
   "private": true,
   "license": "MIT",
   "author": "Hammad Arshad (https://github.com/Hammad-arshad18)",
+  "homepage": "https://hammad-arshad18.github.io/orbit-admin/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Hammad-arshad18/orbit-admin.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Hammad-arshad18/orbit-admin/issues"
+  },
   "type": "module",
   "engines": {
     "node": "^20.19.0 || >=22.12.0"
